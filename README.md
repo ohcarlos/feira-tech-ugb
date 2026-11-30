@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🚀 Feira Tech UGB — Crie Sua Nave
+# 🚀 Feira Tech UGB — Fliperama
 
 **Um fliperama educativo que ensina, na prática, como o computador cria e anima imagens.**
 
@@ -19,12 +19,12 @@
 
 Este projeto nasceu para um estande da **Feira Tech UGB**. A proposta é mostrar, de forma visual e divertida, como o computador cria e anima imagens:
 
-1. **Cor** — o visitante escolhe cores em RGB e entende que cada tom é a mistura de vermelho, verde e azul.
-2. **Coordenadas** — a nave é desenhada em uma grade 16×16, pixel por pixel, usando linha e coluna.
+1. **Cor** — o visitante escolhe uma cor em RGB e entende que cada tom é a mistura de vermelho, verde e azul.
+2. **Modelos** — escolhe entre três naves 16×16, cada uma com brilho e sombra derivados da cor escolhida.
 3. **Animação** — a nave é redesenhada várias vezes por segundo (FPS), frame a frame.
 4. **Colisão** — no fliperama, o computador verifica quando retângulos se sobrepõem para detectar tiros e impactos.
 
-No final, o visitante joga um fliperama com a nave que criou.
+No final, o visitante joga um fliperama com a nave que escolheu e personalizou.
 
 O projeto é **100% offline**, sem dependências, bibliotecas ou servidor. Basta abrir o `index.html`.
 
@@ -38,9 +38,9 @@ Jogue agora no navegador: **https://ohcarlos.github.io/feira-tech-ugb/**
 
 ## 🎮 Screenshots
 
-| Menu inicial | Construtor de nave |
+| Menu inicial | Hangar de naves |
 | :---: | :---: |
-| ![Menu](screenshots/01-menu.png) | ![Construtor](screenshots/02-construtor.png) |
+| ![Menu](screenshots/01-menu.png) | ![Hangar](screenshots/02-hangar.png) |
 
 | Laboratório de animação | Briefing antes da partida |
 | :---: | :---: |
@@ -58,8 +58,8 @@ Jogue agora no navegador: **https://ohcarlos.github.io/feira-tech-ugb/**
 
 ## ✨ Funcionalidades
 
-- 🎨 **Construtor 16×16** com sliders RGB, paleta rápida, pincel, borracha, balde de preenchimento, simetria horizontal e pintura por arrasto.
-- 🖱️ **Botão direito apaga** o pixel direto no canvas, sem precisar trocar para a borracha.
+- 🎨 **Hangar com 3 modelos de nave** (Flecha, Cruzador e Interceptador) e prévia 16×16.
+- 🌈 **Personalização RGB** com sliders, paleta rápida e sombreamento automático (base, brilho e sombra).
 - 🔬 **Laboratório de animação** com controle de FPS de 1 a 60 e contador de frames desenhados.
 - 🕹️ **Fliperama completo** com nave personalizada, tiros, inimigos, vidas e pontuação.
 - ⏱️ **Desafio de 60 segundos** com tela de comandos, contagem regressiva 3-2-1 e fim de partida por tempo ou por vidas.
@@ -67,7 +67,7 @@ Jogue agora no navegador: **https://ohcarlos.github.io/feira-tech-ugb/**
 - 💥 **Efeitos visuais**: partículas de explosão, tremor de tela, brilho neon, estrelas de fundo e flash de dano.
 - 🏆 **Scoreboard local** com Top 10 salvo no `localStorage` (funciona offline).
 - 🖥️ **Layout otimizado** para o monitor do estande.
-- ⌨️ **Teclado no jogo** e mouse nos menus e na pintura.
+- ⌨️ **Teclado no jogo** e mouse nos menus e no hangar.
 
 ---
 
@@ -75,14 +75,13 @@ Jogue agora no navegador: **https://ohcarlos.github.io/feira-tech-ugb/**
 
 | Conceito | Como aparece no projeto |
 | --- | --- |
-| **Cor RGB** | Sliders R, G e B montam a cor de cada pixel |
-| **Coordenadas** | Grade 16×16: cada quadrado tem linha e coluna |
-| **Pixel** | Cada quadrado é desenhado individualmente no canvas |
+| **Cor RGB** | Sliders R, G e B definem a cor base da nave |
+| **Coordenadas** | A nave é uma matriz 16×16; cada célula tem linha e coluna |
+| **Pixel** | Cada célula da matriz é desenhada individualmente no canvas |
+| **Variação de cor** | Brilho e sombra são derivados automaticamente da cor base |
 | **Animação** | A cena é redesenhada a cada frame; o FPS controla a taxa |
 | **Frame** | Um desenho completo da imagem em um instante |
 | **Colisão AABB** | Retângulos de tiros, inimigos e nave são comparados |
-| **Preenchimento (flood fill)** | O balde percorre células vizinhas de mesma cor |
-| **Simetria** | Cada pixel pintado é espelhado no eixo vertical |
 | **Delta time** | O jogo usa o tempo entre frames para manter a velocidade constante |
 | **Tempo de partida** | O loop controla os 60 segundos e a contagem 3-2-1 |
 
@@ -97,14 +96,14 @@ Jogue agora no navegador: **https://ohcarlos.github.io/feira-tech-ugb/**
 | Mover para a direita | `→` ou `D` |
 | Atirar | `ESPAÇO` (um tiro por pressionamento) |
 
-### Construtor
+### Hangar
 | Ação | Como fazer |
 | --- | --- |
-| Pintar | Clique esquerdo com o pincel |
-| Apagar | Clique direito (ou ferramenta borracha) |
-| Preencher área | Ferramenta balde + clique esquerdo |
-| Ativar simetria | Botão `SIMETRIA` (espelha à esquerda/direita) |
-| Limpar tudo | Botão `LIMPAR` |
+| Escolher modelo | Clique em um dos 3 cards |
+| Alterar a cor | Sliders R, G, B ou paleta rápida |
+| Ver a animação | Botão `VER ANIMAÇÃO` |
+| Jogar | Botão `JOGAR` |
+| Voltar ao menu | Botão `◀ MENU` |
 
 ### Menus e navegação
 - **Mouse**: clicar nos botões e nos menus.
@@ -117,7 +116,7 @@ Jogue agora no navegador: **https://ohcarlos.github.io/feira-tech-ugb/**
 - **HTML5** semântico
 - **CSS3** com variáveis, grid, flexbox, animações e efeito CRT
 - **JavaScript puro (ES5/ES6)** com módulos isolados em IIFEs
-- **Canvas 2D** para o construtor, a animação e o jogo
+- **Canvas 2D** para o hangar, a animação e o jogo
 - **requestAnimationFrame** e delta time no loop do jogo
 - **localStorage** para o placar offline
 - **Google Fonts** (Press Start 2P) com fallback para monospace
@@ -154,7 +153,7 @@ feira-tech-ugb/
 ├── index.html            # Estrutura das 7 telas
 ├── style.css             # Visual arcade, neon e CRT
 ├── scoreboard.js         # Top 10 no localStorage
-├── canvas-painter.js     # Construtor de nave 16×16 com RGB
+├── ship-selector.js      # Hangar com 3 modelos 16×16 e cor RGB
 ├── animation-lab.js      # Demonstração de frames e FPS
 ├── game.js               # Loop, tiros, inimigos, colisão e efeitos
 ├── main.js               # Navegação e integração dos módulos
@@ -163,7 +162,7 @@ feira-tech-ugb/
 └── README.md
 ```
 
-Cada módulo JavaScript é uma **IIFE** que expõe apenas sua API pública em `window` (`ShipBuilder`, `AnimLab`, `Game`, `Scoreboard`), evitando conflitos de escopo.
+Cada módulo JavaScript é uma **IIFE** que expõe apenas sua API pública em `window` (`ShipSelector`, `AnimLab`, `Game`, `Scoreboard`), evitando conflitos de escopo.
 
 ---
 
@@ -172,7 +171,8 @@ Cada módulo JavaScript é uma **IIFE** que expõe apenas sua API pública em `w
 - Novos tipos de inimigos e padrões de ataque
 - Power-ups (tiro triplo, escudo, vida extra)
 - Modo cooperativo para dois jogadores
-- Exportar a nave criada como imagem PNG
+- Mais modelos de nave no hangar
+- Exportar a nave escolhida como imagem PNG
 - Ranking compartilhado entre máquinas (backend opcional)
 
 ---

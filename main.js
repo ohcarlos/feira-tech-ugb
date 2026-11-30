@@ -23,15 +23,11 @@
   }
 
   var pendingShip = null;
-  var briefingOrigin = 'screen-builder';
+  var briefingOrigin = 'screen-hangar';
 
   function openBriefing(origin) {
-    if (!window.ShipBuilder.hasPixels()) {
-      alert('Pinte pelo menos um pixel na nave antes de jogar!');
-      return false;
-    }
-    pendingShip = window.ShipBuilder.getShipData();
-    briefingOrigin = origin || 'screen-builder';
+    pendingShip = window.ShipSelector.getShipData();
+    briefingOrigin = origin || 'screen-hangar';
     show('screen-briefing');
     return true;
   }
@@ -50,9 +46,9 @@
 
     /* ---------- MENU ---------- */
 
-    $('btn-create').addEventListener('click', function () {
-      window.ShipBuilder.clear();
-      show('screen-builder');
+    $('btn-hangar').addEventListener('click', function () {
+      window.ShipSelector.reset();
+      show('screen-hangar');
     });
 
     $('btn-hall').addEventListener('click', function () {
@@ -60,27 +56,27 @@
       show('screen-hall');
     });
 
-    /* ---------- CONSTRUTOR ---------- */
+    /* ---------- HANGAR ---------- */
 
-    $('btn-builder-lab').addEventListener('click', function () {
-      if (!window.ShipBuilder.hasPixels()) {
-        alert('Pinte pelo menos um pixel na nave antes de ver a animação!');
-        return;
-      }
-      window.AnimLab.setShip(window.ShipBuilder.getShipData());
+    $('btn-hangar-back').addEventListener('click', function () {
+      show('screen-menu');
+    });
+
+    $('btn-hangar-lab').addEventListener('click', function () {
+      window.AnimLab.setShip(window.ShipSelector.getShipData());
       window.AnimLab.start();
       show('screen-lab');
     });
 
-    $('btn-builder-play').addEventListener('click', function () {
-      openBriefing('screen-builder');
+    $('btn-hangar-play').addEventListener('click', function () {
+      openBriefing('screen-hangar');
     });
 
     /* ---------- LABORATÓRIO ---------- */
 
     $('btn-lab-back').addEventListener('click', function () {
       window.AnimLab.stop();
-      show('screen-builder');
+      show('screen-hangar');
     });
 
     $('btn-lab-play').addEventListener('click', function () {

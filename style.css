@@ -1,5 +1,5 @@
 /* ============================================================
-   FEIRA TECH UGB — Crie Sua Nave
+   FEIRA TECH UGB — Fliperama
    Visual arcade / neon / CRT
    ============================================================ */
 
@@ -258,8 +258,16 @@ body {
   background: rgba(0, 242, 255, 0.03);
 }
 
-/* ---------------- Builder / Lab layout ---------------- */
-.builder-grid, .lab-grid {
+/* ---------------- Hangar / Lab layout ---------------- */
+.hangar-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) auto;
+  gap: 22px;
+  justify-content: center;
+  align-items: start;
+}
+
+.lab-grid {
   display: grid;
   grid-template-columns: minmax(280px, 360px) auto;
   gap: 22px;
@@ -277,7 +285,7 @@ body {
   padding: 18px;
 }
 
-#canvas-builder {
+#canvas-ship-preview {
   width: min(320px, 78vw);
   height: auto;
   aspect-ratio: 1 / 1;
@@ -286,11 +294,98 @@ body {
   border: 2px solid var(--line);
   border-radius: 6px;
   box-shadow: 0 0 26px rgba(0, 242, 255, 0.10);
-  cursor: crosshair;
-  touch-action: none;
 }
 
-#canvas-builder.bucket-mode { cursor: copy; }
+/* ---------------- Hangar ---------------- */
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.panel-head .neon-title { margin-bottom: 0; }
+
+.btn-mini {
+  padding: 8px 10px;
+  font-size: 7px;
+  flex: 0 0 auto;
+}
+
+.model-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.model-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: rgba(4, 7, 15, 0.55);
+  color: var(--text);
+  font-family: var(--mono);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.18s, background 0.18s, box-shadow 0.18s;
+}
+
+.model-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--muted);
+}
+
+.model-card:focus-visible {
+  outline: 2px dashed var(--cyan);
+  outline-offset: 3px;
+}
+
+.model-card.active {
+  border-color: var(--cyan);
+  background: rgba(0, 242, 255, 0.06);
+  box-shadow: 0 0 18px rgba(0, 242, 255, 0.22);
+}
+
+.model-thumb {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  image-rendering: pixelated;
+  background: #04060e;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+}
+
+.model-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.model-name {
+  font-family: var(--pixel);
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--cyan);
+}
+
+.model-card.active .model-name {
+  color: var(--yellow);
+  text-shadow: 0 0 10px rgba(255, 233, 74, 0.5);
+}
+
+.model-desc {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
 
 #canvas-lab {
   width: min(420px, 82vw);
@@ -398,32 +493,14 @@ input[type="range"]::-moz-range-thumb {
 
 .swatch-btn:hover { transform: scale(1.15); box-shadow: 0 0 12px currentColor; }
 
-/* ---------------- Tool & action rows ---------------- */
-.tool-row {
-  display: flex;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.tool-row .btn { flex: 1; padding: 11px 8px; font-size: 8px; }
-
-.tool-row + .tool-row { margin-top: 10px; }
-
-.hint {
-  margin: 10px 0 0;
-  font-size: 11px;
-  line-height: 1.5;
-  color: var(--muted);
-  text-align: center;
-}
-
-.builder-actions, .lab-actions, .gameover-actions {
+/* ---------------- Action rows ---------------- */
+.hangar-actions, .lab-actions, .gameover-actions {
   display: flex;
   gap: 10px;
   margin-top: 16px;
 }
 
-.builder-actions .btn, .lab-actions .btn, .gameover-actions .btn { flex: 1; font-size: 8px; padding: 13px 8px; }
+.hangar-actions .btn, .lab-actions .btn, .gameover-actions .btn { flex: 1; font-size: 8px; padding: 13px 8px; }
 
 /* ---------------- FPS block ---------------- */
 .fps-block {
@@ -684,13 +761,13 @@ kbd {
 
 /* ---------------- Responsive ---------------- */
 @media (max-width: 760px) {
-  .builder-grid, .lab-grid {
+  .hangar-grid, .lab-grid {
     grid-template-columns: 1fr;
     justify-items: center;
   }
   .controls-panel { width: 100%; max-width: 420px; }
   .canvas-panel { width: 100%; max-width: 420px; }
-  .builder-actions, .lab-actions, .gameover-actions, .briefing-actions { flex-direction: column; }
+  .hangar-actions, .lab-actions, .gameover-actions, .briefing-actions { flex-direction: column; }
   .briefing-row { flex-direction: column; align-items: flex-start; gap: 6px; }
   .save-row { flex-direction: column; }
   .menu-panel { padding: 30px 18px; }

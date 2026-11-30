@@ -26,7 +26,7 @@
   var rafId = null;
   var lastTime = 0;
 
-  var ship = null;          // dados 16×16 vindos do construtor
+  var ship = null;          // dados 16×16 vindos do hangar
   var score = 0;
   var lives = 3;
   var timeLeft = GAME_TIME;

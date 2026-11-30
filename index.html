@@ -21,13 +21,13 @@
     <!-- ================= MENU ================= -->
     <section id="screen-menu" class="screen active">
       <div class="panel menu-panel">
-        <h1 class="neon-title">CRIE SUA NAVE</h1>
+        <h1 class="neon-title">FLIPERAMA</h1>
         <p class="lead">
-          Monte sua nave pixel por pixel, veja o computador animá-la frame a frame
-          e jogue no fliperama com a nave que você criou.
+          Escolha uma das três naves, personalize a cor em RGB e veja o computador
+          animá-la frame a frame antes de jogar no fliperama.
         </p>
         <div class="menu-actions">
-          <button id="btn-create" class="btn btn-primary btn-xl">▶ CRIAR MINHA NAVE</button>
+          <button id="btn-hangar" class="btn btn-primary btn-xl">▶ ESCOLHER MINHA NAVE</button>
           <button id="btn-hall" class="btn btn-secondary btn-xl">🏆 MELHORES SCORES</button>
         </div>
         <div class="concept-chips">
@@ -36,12 +36,39 @@
       </div>
     </section>
 
-    <!-- ================= CONSTRUTOR ================= -->
-    <section id="screen-builder" class="screen">
-      <div class="builder-grid">
+    <!-- ================= HANGAR ================= -->
+    <section id="screen-hangar" class="screen">
+      <div class="hangar-grid">
         <div class="panel controls-panel">
-          <h2 class="neon-title small">MONTE SUA NAVE</h2>
-          <p class="muted">Cada quadrado é um pixel. Escolha uma cor RGB e clique para pintar.</p>
+          <div class="panel-head">
+            <h2 class="neon-title small">HANGAR</h2>
+            <button id="btn-hangar-back" class="btn btn-ghost btn-mini">◀ MENU</button>
+          </div>
+          <p class="muted">Selecione um modelo e personalize a cor em RGB.</p>
+
+          <div id="model-list" class="model-list">
+            <button class="model-card active" type="button" data-model="0">
+              <canvas class="model-thumb" width="64" height="64"></canvas>
+              <span class="model-info">
+                <span class="model-name">FLECHA</span>
+                <span class="model-desc">Ágil e estreita</span>
+              </span>
+            </button>
+            <button class="model-card" type="button" data-model="1">
+              <canvas class="model-thumb" width="64" height="64"></canvas>
+              <span class="model-info">
+                <span class="model-name">CRUZADOR</span>
+                <span class="model-desc">Larga e pesada</span>
+              </span>
+            </button>
+            <button class="model-card" type="button" data-model="2">
+              <canvas class="model-thumb" width="64" height="64"></canvas>
+              <span class="model-info">
+                <span class="model-name">INTERCEPTADOR</span>
+                <span class="model-desc">Agressiva e veloz</span>
+              </span>
+            </button>
+          </div>
 
           <div class="rgb-block">
             <div class="slider-line">
@@ -72,25 +99,15 @@
             </div>
           </div>
 
-          <div class="tool-row">
-            <button id="btn-pencil" class="btn btn-ghost active" title="Pincel">PINCEL</button>
-            <button id="btn-eraser" class="btn btn-ghost" title="Borracha">BORRACHA</button>
-            <button id="btn-bucket" class="btn btn-ghost" title="Preencher área contígua">BALDE</button>
-          </div>
-          <div class="tool-row">
-            <button id="btn-symmetry" class="btn btn-ghost" title="Espelhar a pintura no eixo vertical">SIMETRIA: OFF</button>
-            <button id="btn-clear" class="btn btn-ghost">LIMPAR</button>
-          </div>
-          <p class="hint">Botão direito apaga o pixel • Simetria espelha à esquerda/direita</p>
-
-          <div class="builder-actions">
-            <button id="btn-builder-lab" class="btn btn-secondary">VER ANIMAÇÃO</button>
-            <button id="btn-builder-play" class="btn btn-primary">JOGAR ▶</button>
+          <div class="hangar-actions">
+            <button id="btn-hangar-lab" class="btn btn-secondary">VER ANIMAÇÃO</button>
+            <button id="btn-hangar-play" class="btn btn-primary">JOGAR ▶</button>
           </div>
         </div>
 
         <div class="panel canvas-panel">
-          <canvas id="canvas-builder" width="256" height="256"></canvas>
+          <canvas id="canvas-ship-preview" width="256" height="256"></canvas>
+          <p class="caption">Prévia 16×16</p>
         </div>
       </div>
     </section>
@@ -204,7 +221,7 @@
   </main>
 
   <script src="scoreboard.js"></script>
-  <script src="canvas-painter.js"></script>
+  <script src="ship-selector.js"></script>
   <script src="animation-lab.js"></script>
   <script src="game.js"></script>
   <script src="main.js"></script>
