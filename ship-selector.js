@@ -132,7 +132,7 @@
   var starterButtons = document.querySelectorAll('.starter-btn');
 
   // ---- Estado ----
-  var mode = 'models';
+  var mode = 'create';
   var selected = 0;
   var modelColor = { r: DEFAULT_COLOR.r, g: DEFAULT_COLOR.g, b: DEFAULT_COLOR.b };
 
@@ -491,7 +491,7 @@
     syncBrush();
     selectTool('pencil');
     drawBuilder();
-    setMode('models');
+    setMode('create');
   }
 
   // ---- Eventos: cores ----
@@ -602,7 +602,7 @@
   syncBrush();
   selectTool('pencil');
   drawBuilder();
-  setMode('models');
+  setMode('create');
 
   // ---- API pública ----
   window.ShipSelector = {

@@ -58,7 +58,7 @@ Jogue agora no navegador: **https://ohcarlos.github.io/feira-tech-ugb/**
 
 ## ✨ Funcionalidades
 
-- 🎨 **Hangar com duas abas**: três modelos prontos (Flecha, Cruzador e MF, o coração alado) e um criador de nave pixel a pixel.
+- 🎨 **Hangar com duas abas**: criador de nave pixel a pixel (abre primeiro) e três modelos prontos (Flecha, Cruzador e MF, o coração alado).
 - 🖌️ **Criador 16×16** com lápis, borracha, balde, simetria, limpar, presets e cor independente por pixel.
 - 🌈 **Personalização RGB** com sliders, paleta rápida e sombreamento automático (base, brilho e sombra).
 - 🔬 **Laboratório de animação obrigatório** com controle de FPS de 1 a 60 e contador de frames desenhados.
