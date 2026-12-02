@@ -23,11 +23,11 @@
       <div class="panel menu-panel">
         <h1 class="neon-title">FLIPERAMA</h1>
         <p class="lead">
-          Escolha uma das três naves, personalize a cor em RGB e veja o computador
-          animá-la frame a frame antes de jogar no fliperama.
+          Escolha uma nave pronta ou crie a sua pixel a pixel, personalize a cor em RGB
+          e veja o computador animá-la frame a frame antes de jogar no fliperama.
         </p>
         <div class="menu-actions">
-          <button id="btn-hangar" class="btn btn-primary btn-xl">▶ ESCOLHER MINHA NAVE</button>
+          <button id="btn-hangar" class="btn btn-primary btn-xl">▶ INICIAR</button>
           <button id="btn-hall" class="btn btn-secondary btn-xl">🏆 MELHORES SCORES</button>
         </div>
         <div class="concept-chips">
@@ -38,76 +38,160 @@
 
     <!-- ================= HANGAR ================= -->
     <section id="screen-hangar" class="screen">
-      <div class="hangar-grid">
-        <div class="panel controls-panel">
-          <div class="panel-head">
-            <h2 class="neon-title small">HANGAR</h2>
-            <button id="btn-hangar-back" class="btn btn-ghost btn-mini">◀ MENU</button>
-          </div>
-          <p class="muted">Selecione um modelo e personalize a cor em RGB.</p>
+      <div class="hangar-tabs" role="tablist" aria-label="Modo do hangar">
+        <button id="tab-models" class="hangar-tab active" type="button" role="tab" aria-selected="true" aria-controls="hangar-models-view">NAVES PRONTAS</button>
+        <button id="tab-create" class="hangar-tab" type="button" role="tab" aria-selected="false" aria-controls="hangar-create-view">CRIAR NAVE</button>
+      </div>
 
-          <div id="model-list" class="model-list">
-            <button class="model-card active" type="button" data-model="0">
-              <canvas class="model-thumb" width="64" height="64"></canvas>
-              <span class="model-info">
-                <span class="model-name">FLECHA</span>
-                <span class="model-desc">Ágil e estreita</span>
-              </span>
-            </button>
-            <button class="model-card" type="button" data-model="1">
-              <canvas class="model-thumb" width="64" height="64"></canvas>
-              <span class="model-info">
-                <span class="model-name">CRUZADOR</span>
-                <span class="model-desc">Larga e pesada</span>
-              </span>
-            </button>
-            <button class="model-card" type="button" data-model="2">
-              <canvas class="model-thumb" width="64" height="64"></canvas>
-              <span class="model-info">
-                <span class="model-name">INTERCEPTADOR</span>
-                <span class="model-desc">Agressiva e veloz</span>
-              </span>
-            </button>
-          </div>
+      <div id="hangar-models-view" class="hangar-view active" role="tabpanel" aria-labelledby="tab-models">
+        <div class="hangar-grid">
+          <div class="panel controls-panel">
+            <div class="panel-head">
+              <h2 class="neon-title small">HANGAR</h2>
+              <button id="btn-hangar-back" class="btn btn-ghost btn-mini">◀ MENU</button>
+            </div>
+            <p class="muted">Escolha uma nave pronta e personalize a cor em RGB.</p>
 
-          <div class="rgb-block">
-            <div class="slider-line">
-              <span class="rgb-tag r">R</span>
-              <input id="rgb-r" type="range" min="0" max="255" value="0">
-              <span id="rgb-r-val" class="rgb-val">0</span>
+            <div id="model-list" class="model-list">
+              <button class="model-card active" type="button" data-model="0">
+                <canvas class="model-thumb" width="64" height="64"></canvas>
+                <span class="model-info">
+                  <span class="model-name">FLECHA</span>
+                  <span class="model-desc">Ágil e estreita</span>
+                </span>
+              </button>
+              <button class="model-card" type="button" data-model="1">
+                <canvas class="model-thumb" width="64" height="64"></canvas>
+                <span class="model-info">
+                  <span class="model-name">CRUZADOR</span>
+                  <span class="model-desc">Larga e pesada</span>
+                </span>
+              </button>
+              <button class="model-card" type="button" data-model="2">
+                <canvas class="model-thumb" width="64" height="64"></canvas>
+                <span class="model-info">
+                  <span class="model-name">MF</span>
+                  <span class="model-desc">Agressiva e precisa</span>
+                </span>
+              </button>
             </div>
-            <div class="slider-line">
-              <span class="rgb-tag g">G</span>
-              <input id="rgb-g" type="range" min="0" max="255" value="255">
-              <span id="rgb-g-val" class="rgb-val">255</span>
-            </div>
-            <div class="slider-line">
-              <span class="rgb-tag b">B</span>
-              <input id="rgb-b" type="range" min="0" max="255" value="0">
-              <span id="rgb-b-val" class="rgb-val">0</span>
-            </div>
-            <div class="swatch-row">
-              <div id="color-swatch" class="color-swatch"></div>
-              <div class="quick-colors">
-                <button class="swatch-btn" data-r="0" data-g="242" data-b="255" style="background:#00f2ff" title="Ciano"></button>
-                <button class="swatch-btn" data-r="255" data-g="0" data-b="255" style="background:#ff00ff" title="Magenta"></button>
-                <button class="swatch-btn" data-r="252" data-g="238" data-b="10" style="background:#fcee0a" title="Amarelo"></button>
-                <button class="swatch-btn" data-r="10" data-g="255" data-b="10" style="background:#0aff0a" title="Verde"></button>
-                <button class="swatch-btn" data-r="255" data-g="26" data-b="26" style="background:#ff1a1a" title="Vermelho"></button>
-                <button class="swatch-btn" data-r="255" data-g="255" data-b="255" style="background:#ffffff" title="Branco"></button>
+
+            <div class="rgb-block">
+              <div class="block-label">COR DA NAVE</div>
+              <div class="slider-line">
+                <span class="rgb-tag r">R</span>
+                <input id="rgb-r" type="range" min="0" max="255" value="0">
+                <span id="rgb-r-val" class="rgb-val">0</span>
+              </div>
+              <div class="slider-line">
+                <span class="rgb-tag g">G</span>
+                <input id="rgb-g" type="range" min="0" max="255" value="255">
+                <span id="rgb-g-val" class="rgb-val">255</span>
+              </div>
+              <div class="slider-line">
+                <span class="rgb-tag b">B</span>
+                <input id="rgb-b" type="range" min="0" max="255" value="0">
+                <span id="rgb-b-val" class="rgb-val">0</span>
+              </div>
+              <div class="swatch-row">
+                <div id="color-swatch" class="color-swatch"></div>
+                <div class="quick-colors">
+                  <button class="swatch-btn" data-r="0" data-g="242" data-b="255" style="background:#00f2ff" title="Ciano"></button>
+                  <button class="swatch-btn" data-r="255" data-g="0" data-b="255" style="background:#ff00ff" title="Magenta"></button>
+                  <button class="swatch-btn" data-r="252" data-g="238" data-b="10" style="background:#fcee0a" title="Amarelo"></button>
+                  <button class="swatch-btn" data-r="10" data-g="255" data-b="10" style="background:#0aff0a" title="Verde"></button>
+                  <button class="swatch-btn" data-r="255" data-g="26" data-b="26" style="background:#ff1a1a" title="Vermelho"></button>
+                  <button class="swatch-btn" data-r="255" data-g="255" data-b="255" style="background:#ffffff" title="Branco"></button>
+                </div>
               </div>
             </div>
+
+            <div class="hangar-actions">
+            <button id="btn-hangar-lab" class="btn btn-primary">LABORATORIO ▶</button>
+            </div>
+            <p class="hangar-next">Visitar o laboratório é obrigatório antes de jogar.</p>
           </div>
 
-          <div class="hangar-actions">
-            <button id="btn-hangar-lab" class="btn btn-secondary">VER ANIMAÇÃO</button>
-            <button id="btn-hangar-play" class="btn btn-primary">JOGAR ▶</button>
+          <div class="panel canvas-panel">
+            <canvas id="canvas-ship-preview" width="256" height="256" aria-label="Prévia da nave 16 por 16"></canvas>
+            <p class="caption">Prévia 16×16</p>
           </div>
         </div>
+      </div>
 
-        <div class="panel canvas-panel">
-          <canvas id="canvas-ship-preview" width="256" height="256"></canvas>
-          <p class="caption">Prévia 16×16</p>
+      <div id="hangar-create-view" class="hangar-view" role="tabpanel" aria-labelledby="tab-create">
+        <div class="hangar-grid">
+          <div class="panel controls-panel">
+            <div class="panel-head">
+              <h2 class="neon-title small">CRIAR NAVE</h2>
+              <button id="btn-create-back" class="btn btn-ghost btn-mini">◀ MENU</button>
+            </div>
+            <p class="muted">Pinte pixel a pixel. Use o botão direito para apagar.</p>
+
+            <div class="starter-block">
+              <div class="block-label">COMEÇAR DE</div>
+              <div class="starter-row">
+                <button class="starter-btn" type="button" data-preset="0">FLECHA</button>
+                <button class="starter-btn" type="button" data-preset="1">CRUZADOR</button>
+                <button class="starter-btn" type="button" data-preset="2">MF</button>
+                <button class="starter-btn" type="button" data-preset="blank">EM BRANCO</button>
+              </div>
+            </div>
+
+            <div class="tool-block">
+              <div class="tool-row">
+                <button id="btn-pencil" class="btn btn-ghost active" type="button">LÁPIS</button>
+                <button id="btn-eraser" class="btn btn-ghost" type="button">BORRACHA</button>
+                <button id="btn-bucket" class="btn btn-ghost" type="button">BALDE</button>
+              </div>
+              <div class="tool-row">
+                <button id="btn-symmetry" class="btn btn-ghost" type="button">SIMETRIA: OFF</button>
+                <button id="btn-clear" class="btn btn-ghost" type="button">LIMPAR</button>
+              </div>
+            </div>
+
+            <div class="rgb-block">
+              <div class="block-label">COR DO PINCEL</div>
+              <div class="slider-line">
+                <span class="rgb-tag r">R</span>
+                <input id="create-r" type="range" min="0" max="255" value="0">
+                <span id="create-r-val" class="rgb-val">0</span>
+              </div>
+              <div class="slider-line">
+                <span class="rgb-tag g">G</span>
+                <input id="create-g" type="range" min="0" max="255" value="255">
+                <span id="create-g-val" class="rgb-val">255</span>
+              </div>
+              <div class="slider-line">
+                <span class="rgb-tag b">B</span>
+                <input id="create-b" type="range" min="0" max="255" value="0">
+                <span id="create-b-val" class="rgb-val">0</span>
+              </div>
+              <div class="swatch-row">
+                <div id="create-swatch" class="color-swatch"></div>
+                <div class="quick-colors">
+                  <button class="brush-swatch" data-r="0" data-g="242" data-b="255" style="background:#00f2ff" title="Ciano"></button>
+                  <button class="brush-swatch" data-r="255" data-g="0" data-b="255" style="background:#ff00ff" title="Magenta"></button>
+                  <button class="brush-swatch" data-r="252" data-g="238" data-b="10" style="background:#fcee0a" title="Amarelo"></button>
+                  <button class="brush-swatch" data-r="10" data-g="255" data-b="10" style="background:#0aff0a" title="Verde"></button>
+                  <button class="brush-swatch" data-r="255" data-g="26" data-b="26" style="background:#ff1a1a" title="Vermelho"></button>
+                  <button class="brush-swatch" data-r="255" data-g="255" data-b="255" style="background:#ffffff" title="Branco"></button>
+                </div>
+              </div>
+            </div>
+
+            <p id="builder-warning" class="hangar-warning" hidden>Pinte pelo menos um pixel para ver a animação.</p>
+
+            <div class="hangar-actions">
+              <button id="btn-create-lab" class="btn btn-primary">LABORATORIO ▶</button>
+            </div>
+            <p class="hangar-next">Visitar o laboratório é obrigatório antes de jogar.</p>
+          </div>
+
+          <div class="panel canvas-panel">
+            <canvas id="canvas-builder" width="256" height="256" aria-label="Editor de nave 16 por 16"></canvas>
+            <p class="hint">Botão direito apaga • Simetria espelha à esquerda/direita</p>
+          </div>
         </div>
       </div>
     </section>

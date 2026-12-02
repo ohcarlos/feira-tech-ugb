@@ -42,6 +42,13 @@
     window.Game.start(pendingShip);
   }
 
+  function openLab() {
+    if (!window.ShipSelector.canAdvance()) return;
+    window.AnimLab.setShip(window.ShipSelector.getShipData());
+    window.AnimLab.start();
+    show('screen-lab');
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
 
     /* ---------- MENU ---------- */
@@ -62,15 +69,12 @@
       show('screen-menu');
     });
 
-    $('btn-hangar-lab').addEventListener('click', function () {
-      window.AnimLab.setShip(window.ShipSelector.getShipData());
-      window.AnimLab.start();
-      show('screen-lab');
+    $('btn-create-back').addEventListener('click', function () {
+      show('screen-menu');
     });
 
-    $('btn-hangar-play').addEventListener('click', function () {
-      openBriefing('screen-hangar');
-    });
+    $('btn-hangar-lab').addEventListener('click', openLab);
+    $('btn-create-lab').addEventListener('click', openLab);
 
     /* ---------- LABORATÓRIO ---------- */
 

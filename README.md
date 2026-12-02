@@ -20,13 +20,13 @@
 Este projeto nasceu para um estande da **Feira Tech UGB**. A proposta é mostrar, de forma visual e divertida, como o computador cria e anima imagens:
 
 1. **Cor** — o visitante escolhe uma cor em RGB e entende que cada tom é a mistura de vermelho, verde e azul.
-2. **Modelos** — escolhe entre três naves 16×16, cada uma com brilho e sombra derivados da cor escolhida.
-3. **Animação** — a nave é redesenhada várias vezes por segundo (FPS), frame a frame.
+2. **Modelos** — escolhe entre três naves 16×16 (Flecha, Cruzador e MF) ou cria a sua própria nave pixel a pixel.
+3. **Animação** — a nave é redesenhada várias vezes por segundo (FPS), frame a frame, no Laboratório de Animação.
 4. **Colisão** — no fliperama, o computador verifica quando retângulos se sobrepõem para detectar tiros e impactos.
 
-No final, o visitante joga um fliperama com a nave que escolheu e personalizou.
+Antes de jogar, o visitante passa obrigatoriamente pelo Laboratório de Animação. No final, joga um fliperama com a nave que escolheu ou criou e personalizou.
 
-O projeto é **100% offline**, sem dependências, bibliotecas ou servidor. Basta abrir o `index.html`.
+O jogo funciona **100% offline**, sem dependências, bibliotecas ou servidor. Basta abrir o `index.html`; a fonte usa fallback local quando não há internet.
 
 ---
 
@@ -42,32 +42,33 @@ Jogue agora no navegador: **https://ohcarlos.github.io/feira-tech-ugb/**
 | :---: | :---: |
 | ![Menu](screenshots/01-menu.png) | ![Hangar](screenshots/02-hangar.png) |
 
-| Laboratório de animação | Briefing antes da partida |
+| Criar nave | Laboratório de animação |
 | :---: | :---: |
-| ![Animação](screenshots/03-animacao.png) | ![Briefing](screenshots/07-briefing.png) |
+| ![Criar nave](screenshots/08-criar-nave.png) | ![Animação](screenshots/03-animacao.png) |
 
-| Fliperama (60 segundos) | Game over |
+| Briefing antes da partida | Fliperama (60 segundos) |
 | :---: | :---: |
-| ![Jogo](screenshots/04-jogo.png) | ![Game Over](screenshots/05-game-over.png) |
+| ![Briefing](screenshots/07-briefing.png) | ![Jogo](screenshots/04-jogo.png) |
 
-| Hall da Fama | |
+| Game over | Hall da Fama |
 | :---: | :---: |
-| ![Hall da Fama](screenshots/06-hall-da-fama.png) | |
+| ![Game Over](screenshots/05-game-over.png) | ![Hall da Fama](screenshots/06-hall-da-fama.png) |
 
 ---
 
 ## ✨ Funcionalidades
 
-- 🎨 **Hangar com 3 modelos de nave** (Flecha, Cruzador e Interceptador) e prévia 16×16.
+- 🎨 **Hangar com duas abas**: três modelos prontos (Flecha, Cruzador e MF, o coração alado) e um criador de nave pixel a pixel.
+- 🖌️ **Criador 16×16** com lápis, borracha, balde, simetria, limpar, presets e cor independente por pixel.
 - 🌈 **Personalização RGB** com sliders, paleta rápida e sombreamento automático (base, brilho e sombra).
-- 🔬 **Laboratório de animação** com controle de FPS de 1 a 60 e contador de frames desenhados.
+- 🔬 **Laboratório de animação obrigatório** com controle de FPS de 1 a 60 e contador de frames desenhados.
 - 🕹️ **Fliperama completo** com nave personalizada, tiros, inimigos, vidas e pontuação.
 - ⏱️ **Desafio de 60 segundos** com tela de comandos, contagem regressiva 3-2-1 e fim de partida por tempo ou por vidas.
 - 🔫 **Um tiro por pressionamento** do ESPAÇO, sem auto-repeat ao segurar a tecla.
 - 💥 **Efeitos visuais**: partículas de explosão, tremor de tela, brilho neon, estrelas de fundo e flash de dano.
-- 🏆 **Scoreboard local** com Top 10 salvo no `localStorage` (funciona offline).
+- 🏆 **Hall da Fama local** com Top 10, nome único e maior pontuação por jogador, salvo no `localStorage`.
 - 🖥️ **Layout otimizado** para o monitor do estande.
-- ⌨️ **Teclado no jogo** e mouse nos menus e no hangar.
+- ⌨️ **Teclado no jogo** e mouse nos menus, no hangar e no criador.
 
 ---
 
@@ -77,7 +78,9 @@ Jogue agora no navegador: **https://ohcarlos.github.io/feira-tech-ugb/**
 | --- | --- |
 | **Cor RGB** | Sliders R, G e B definem a cor base da nave |
 | **Coordenadas** | A nave é uma matriz 16×16; cada célula tem linha e coluna |
-| **Pixel** | Cada célula da matriz é desenhada individualmente no canvas |
+| **Pixel** | Cada célula da matriz é desenhada individualmente no canvas e pode ser pintada no criador |
+| **Simetria** | No criador, cada pixel pintado pode ser espelhado com `x' = 15 − x` |
+| **Preenchimento** | O balde espalha a cor pelos pixels vizinhos que têm a mesma cor |
 | **Variação de cor** | Brilho e sombra são derivados automaticamente da cor base |
 | **Animação** | A cena é redesenhada a cada frame; o FPS controla a taxa |
 | **Frame** | Um desenho completo da imagem em um instante |
@@ -96,17 +99,28 @@ Jogue agora no navegador: **https://ohcarlos.github.io/feira-tech-ugb/**
 | Mover para a direita | `→` ou `D` |
 | Atirar | `ESPAÇO` (um tiro por pressionamento) |
 
-### Hangar
+### Hangar — Naves prontas
 | Ação | Como fazer |
 | --- | --- |
-| Escolher modelo | Clique em um dos 3 cards |
-| Alterar a cor | Sliders R, G, B ou paleta rápida |
+| Escolher modelo | Clique em Flecha, Cruzador ou MF |
+| Alterar a cor da nave | Sliders R, G, B ou paleta rápida |
 | Ver a animação | Botão `VER ANIMAÇÃO` |
-| Jogar | Botão `JOGAR` |
+| Jogar | Botão `JOGAR` no Laboratório de Animação (obrigatório) |
 | Voltar ao menu | Botão `◀ MENU` |
 
+### Hangar — Criar nave
+| Ação | Como fazer |
+| --- | --- |
+| Carregar uma base | Botões `FLECHA`, `CRUZADOR`, `MF` ou `EM BRANCO` |
+| Pintar | Lápis + cor do pincel em RGB |
+| Apagar | Borracha ou botão direito do mouse |
+| Preencher uma área | Balde |
+| Espelhar o desenho | Botão `SIMETRIA: ON/OFF` |
+| Limpar o canvas | Botão `LIMPAR` |
+| Ir para a animação | Botão `LABORATORIO ▶` (precisa ter ao menos 1 pixel) |
+
 ### Menus e navegação
-- **Mouse**: clicar nos botões e nos menus.
+- **Mouse**: clicar nos botões, escolher modelos, pintar e editar a nave.
 - **Teclado**: mover e atirar durante a partida.
 
 ---
@@ -150,10 +164,10 @@ Para publicar um fork, ative o GitHub Pages em **Settings → Pages**, selecione
 
 ```
 feira-tech-ugb/
-├── index.html            # Estrutura das 7 telas
+├── index.html            # Estrutura das 7 telas e das abas do hangar
 ├── style.css             # Visual arcade, neon e CRT
-├── scoreboard.js         # Top 10 no localStorage
-├── ship-selector.js      # Hangar com 3 modelos 16×16 e cor RGB
+├── scoreboard.js         # Top 10 com nomes únicos no localStorage
+├── ship-selector.js      # Hangar, criador pixel a pixel e cor RGB
 ├── animation-lab.js      # Demonstração de frames e FPS
 ├── game.js               # Loop, tiros, inimigos, colisão e efeitos
 ├── main.js               # Navegação e integração dos módulos
@@ -172,7 +186,7 @@ Cada módulo JavaScript é uma **IIFE** que expõe apenas sua API pública em `w
 - Power-ups (tiro triplo, escudo, vida extra)
 - Modo cooperativo para dois jogadores
 - Mais modelos de nave no hangar
-- Exportar a nave escolhida como imagem PNG
+- Exportar a nave escolhida ou criada como imagem PNG
 - Ranking compartilhado entre máquinas (backend opcional)
 
 ---
