@@ -65,7 +65,7 @@
     },
     {
       name: 'MF',
-      desc: 'Coração com asas',
+      desc: 'Agressiva e precisa',
       mask: [
         '................',
         '................',
